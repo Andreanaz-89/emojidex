@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>EmojiDex WhatsApp 📱</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        margin: 15px 0;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+        gap: 12px;
+    }
+
+    .card {
+        background: white;
+        border-radius: 12px;
+        padding: 10px;
+        text-align: center;
+        cursor: pointer;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+        transition: transform 0.15s;
+    }
+
+    .card:hover {
+        transform: scale(1.15);
+    }
+
+    .emoji {
+        font-size: 36px;
+    }
+
+    .popup {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        display: none;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .popup-content {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        width: 320px;
+        text-align: center;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 8px 15px;
+        border: none;
+        background: #ff4d4d;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>📱 EmojiDex WhatsApp</h1>
+<input type="text" id="search" placeholder="Cerca un’emoji (es. cuore, sorriso...)">
+
+<div class="grid" id="emojiGrid"></div>
+
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <div id="popupEmoji" style="font-size:50px;"></div>
+        <h2 id="popupName"></h2>
+        <p id="popupDesc"></p>
+        <button onclick="closePopup()">Chiudi</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
